@@ -8,7 +8,7 @@ services:
     container_name: autoheal
     restart: unless-stopped
     environment:
-      AUTOHEAL_CONTAINER_LABEL: ${autoheal}
+      AUTOHEAL_CONTAINER_LABEL: ${AUTOHEAL_CONTAINER_LABEL}
       WEBHOOK_URL: ${WEBHOOK_URL}
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
