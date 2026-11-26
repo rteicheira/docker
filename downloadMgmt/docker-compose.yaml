@@ -122,7 +122,7 @@ services:
     image: scuzza/gluetun-webui:latest
     container_name: gluetun-webui
     labels:
-      autoheal: false
+      autoheal: true
     ports:
       - 3000:3000
     environment:
