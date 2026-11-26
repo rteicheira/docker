@@ -16,7 +16,7 @@ services:
     image: lscr.io/linuxserver/transmission:latest
     container_name: transmission
     labels:
-      - "autoheal=true"
+      autoheal: true
     network_mode: service:gluetun
     depends_on:
       gluetun:
@@ -45,7 +45,7 @@ services:
     image: ghcr.io/egalitarianmonkey/hometube:latest
     container_name: hometube
     labels:
-      - "autoheal=false"
+      autoheal: true
     network_mode: service:gluetun
     depends_on:
       gluetun:
@@ -68,6 +68,12 @@ services:
         source: ${TMP_DOWNLOAD_FOLDER_DOCKER_HOST:?set TMP_DOWNLOAD_FOLDER_DOCKER_HOST}
         target: /data/tmp
       - "${YOUTUBE_COOKIES_FILE_PATH_DOCKER_HOST}:/config/youtube_cookies.txt"
+    healthcheck:
+      test: ["CMD", "ping", "-c", "3", "1.1.1.1"]
+      interval: 2m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     #ports:
     #  - 8501:8501
     restart: unless-stopped
@@ -76,7 +82,7 @@ services:
     image: qmcgaw/gluetun:latest
     container_name: gluetun
     labels:
-      - "autoheal=true"
+      autoheal: true
     cap_add:
       - NET_ADMIN
     devices:
@@ -116,7 +122,7 @@ services:
     image: scuzza/gluetun-webui:latest
     container_name: gluetun-webui
     labels:
-      - "autoheal=false"
+      autoheal: false
     ports:
       - 3000:3000
     environment:

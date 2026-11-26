@@ -8,9 +8,17 @@ services:
   db:
     image: postgres:15-alpine
     container_name: wikijs-db
+    labels:
+      autoheal: true
     restart: unless-stopped
     volumes:
       - ${LOCALPATH}/wiki/db-data/:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "ping", "-c", "3", "https://google.com"]
+      interval: 2m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     logging:
       driver: local
     environment:
@@ -23,12 +31,20 @@ services:
   wiki:
     image: ghcr.io/requarks/wiki:2
     container_name: wikijs-wiki
+    labels:
+      autoheal: true
     restart: unless-stopped
     #ports:
       #- "8080:3000"
       #- "3443:3443"
     depends_on:
       - db
+    healthcheck:
+      test: ["CMD", "ping", "-c", "3", "https://google.com"]
+      interval: 2m
+      timeout: 10s
+      retries: 3
+      start_period: 30s
     logging:
       driver: local
     environment:
