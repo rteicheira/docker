@@ -34,7 +34,7 @@ services:
       interval: 2m
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     #ports:
     #  - 9091:9091
     #  - 51413:51413/tcp # Download port access for Transmission
@@ -73,7 +73,7 @@ services:
       interval: 2m
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     #ports:
     #  - 8501:8501
     restart: unless-stopped
@@ -102,7 +102,7 @@ services:
       interval: 2m
       timeout: 10s
       retries: 3
-      start_period: 30s
+      start_period: 60s
     environment:
       VPN_SERVICE_PROVIDER: ${VPN_SERVICE_PROVIDER}
       VPN_TYPE: ${VPN_TYPE}
@@ -150,8 +150,8 @@ services:
       test: ["CMD", "wget", "-qO-", "http://localhost:3000/api/health"]
       interval: 30s
       timeout: 5s
-      start_period: 10s
       retries: 3
+      start_period: 10s
     logging:
       driver: "json-file"
       options:

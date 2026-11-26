@@ -14,7 +14,7 @@ services:
     volumes:
       - ${LOCALPATH}/wiki/db-data/:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD", "ping", "-c", "3", "https://google.com"]
+      test: ["CMD", "ping", "-c", "3", "google.com"]
       interval: 2m
       timeout: 10s
       retries: 3
@@ -40,7 +40,7 @@ services:
     depends_on:
       - db
     healthcheck:
-      test: ["CMD", "ping", "-c", "3", "https://google.com"]
+      test: ["CMD", "ping", "-c", "3", "google.com"]
       interval: 2m
       timeout: 10s
       retries: 3
