@@ -1,0 +1,73 @@
+# Website: https://js.wiki/
+# Container: 
+#  - Wiki: https://hub.docker.com/r/requarks/wiki
+#  - DB: https://hub.docker.com/r/postgres:15-alpine
+# GitHub: https://github.com/requarks/wiki
+# SPECIAL NOTE: This is thedocker-compose file for Wiki.js Version 3.x. Refer to https://github.com/rteicheira/docker/blob/main/wikijs/docker-compose.yaml if you want to run Wiki.js Version 2.x.
+
+services:
+  db3:
+    image: postgres:18
+    container_name: wikijs3-db
+    labels:
+      autoheal: true
+    restart: unless-stopped
+    volumes:
+      - ${LOCALPATH}/wiki3/db-data/:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "ping", "-c", "3", "google.com"]
+      interval: 2m
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    logging:
+      driver: local
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_PASSWORD: ${DB_PASS}
+      POSTGRES_USER: ${DB_USER}
+    networks:
+      - wiki3
+
+  wiki3:
+    image: ghcr.io/requarks/wiki:3
+    container_name: wikijs3-wiki
+    labels:
+      autoheal: true
+    restart: unless-stopped
+    #ports:
+      #- "80:3000"
+      #- "443:3443"
+    depends_on:
+      - db3
+    healthcheck:
+      test: ["CMD", "ping", "-c", "3", "google.com"]
+      interval: 2m
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+    logging:
+      driver: local
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL}     # Can be removed after initial setup
+      ADMIN_PASSWORD: ${ADMIN_PASS}   # Can be removed after initial setup
+      DB_TYPE: postgres
+      DB_HOST: db3
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      DB_NAME: ${DB_NAME}
+    networks:
+      - default
+      - wiki3
+
+volumes:
+  db-data:
+
+networks:
+  default:
+    external: true
+    name: proxnet
+  wiki3:
+    external: true
+    name: wikijs3
