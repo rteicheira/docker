@@ -13,7 +13,7 @@ services:
       autoheal: false
     restart: unless-stopped
     volumes:
-      - ${LOCALPATH}/wiki3/db-data/:/var/lib/postgresql/data
+      - ${LOCALPATH}/wiki3/db-data/:/var/lib/postgresql
     logging:
       driver: local
     environment:
