@@ -42,6 +42,7 @@ services:
       start_period: 90s
     logging:
       driver: local
+    LOG_LEVEL: debug
     environment:
       #ADMIN_EMAIL: ${ADMIN_EMAIL}     # Can be removed after initial setup
       #ADMIN_PASSWORD: ${ADMIN_PASS}   # Can be removed after initial setup
