@@ -10,16 +10,10 @@ services:
     image: postgres:18
     container_name: wikijs3-db
     labels:
-      autoheal: true
+      autoheal: false
     restart: unless-stopped
     volumes:
       - ${LOCALPATH}/wiki3/db-data/:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD", "ping", "-c", "3", "google.com"]
-      interval: 2m
-      timeout: 10s
-      retries: 3
-      start_period: 90s
     logging:
       driver: local
     environment:
