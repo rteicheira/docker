@@ -27,19 +27,13 @@ services:
     image: ghcr.io/requarks/wiki:3
     container_name: wikijs3-wiki
     labels:
-      autoheal: true
+      autoheal: false
     restart: unless-stopped
     #ports:
       #- "80:3000"
       #- "443:3443"
     depends_on:
       - db3
-    healthcheck:
-      test: ["CMD", "ping", "-c", "3", "google.com"]
-      interval: 2m
-      timeout: 10s
-      retries: 3
-      start_period: 90s
     logging:
       driver: local
     environment:
