@@ -43,8 +43,8 @@ services:
     logging:
       driver: local
     environment:
-      ADMIN_EMAIL: ${ADMIN_EMAIL}     # Can be removed after initial setup
-      ADMIN_PASSWORD: ${ADMIN_PASS}   # Can be removed after initial setup
+      #ADMIN_EMAIL: ${ADMIN_EMAIL}     # Can be removed after initial setup
+      #ADMIN_PASSWORD: ${ADMIN_PASS}   # Can be removed after initial setup
       DB_TYPE: postgres
       DB_HOST: db3
       DB_PORT: 5432
