@@ -132,6 +132,13 @@ location / {
   # Pass the request to the app
   proxy_pass $forward_scheme://$server:$port;
 
+  # Send the original Host and X-Forwarded-* headers to the app. A custom "location /" replaces
+  # NPM's own, so without these the app sees the forward hostname (e.g. server.local) and redirects there.
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Real-IP $remote_addr;
+
   # Add other app-specific config here
 
   # Tinyauth auth request
