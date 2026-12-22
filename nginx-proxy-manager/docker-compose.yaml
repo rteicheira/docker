@@ -2,7 +2,7 @@
 # NPM Container: https://hub.docker.com/r/jc21/nginx-proxy-manager
 # NPM GitHub: https://github.com/NginxProxyManager/nginx-proxy-manager
 # Tinyauth Website: https://tinyauth.app/
-# Tinyauth Container v4: https://ghcr.io/steveiliop56/tinyauth:v4
+# Tinyauth Container v5: https://ghcr.io/tinyauthapp/tinyauth:v5
 # Tinyauth GitHub: https://github.com/tinyauthapp/tinyauth/
 #
 # docker-compose.yaml file url: https://github.com/rteicheira/docker/blob/main/nginx-proxy-manager/
@@ -27,16 +27,21 @@ services:
   
   tinyauth:
     container_name: tinyauth
-    image: ghcr.io/steveiliop56/tinyauth:v4
+    image: ghcr.io/tinyauthapp/tinyauth:v5
     restart: unless-stopped
+    volumes:
+      - ${LOCALPATH}/tinyauth/:/data
     environment:
-      - APP_URL=${APP_URL}
-      - USERS=${USER}:${PASSWORD}
-      - APP_TITLE=${APP_TITLE}
-      - LOGIN_MAX_RETRIES=${LOGIN_MAX_RETRIES}
-      - LOGIN_TIMEOUT=${LOGIN_TIMEOUT}
-      - SECURE_COOKIE=${SECURE_COOKIE}
-      - SESSION_EXPIRY=${SESSION_EXPIRY}
+      # v5 refuses to start if any TINYAUTH_* variable is misnamed or invalid
+      - TINYAUTH_APPURL=${APP_URL}
+      # Comma-separated list: user1:hash[:totp],user2:hash[:totp] (see README)
+      - TINYAUTH_AUTH_USERS=${AUTH_USERS}
+      - TINYAUTH_UI_TITLE=${APP_TITLE}
+      - TINYAUTH_AUTH_LOGINMAXRETRIES=${LOGIN_MAX_RETRIES}
+      - TINYAUTH_AUTH_LOGINTIMEOUT=${LOGIN_TIMEOUT}
+      - TINYAUTH_AUTH_SECURECOOKIE=${SECURE_COOKIE}
+      - TINYAUTH_AUTH_SESSIONEXPIRY=${SESSION_EXPIRY}
+      - TINYAUTH_DATABASE_PATH=/data/tinyauth.db
 
 networks:
   default:

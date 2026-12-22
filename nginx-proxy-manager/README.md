@@ -10,7 +10,7 @@
 [Tinyauth](https://github.com/tinyauthapp/tinyauth/) is a self-hosted OpenID Connect (OIDC) authentication and authorization server.
 
 > [!IMPORTANT]
-> This guide is based on v4 of Tinyauth. Tinyauth v5 has been released. Refer to [Updating from v4 to v5 documentation](https://tinyauth.app/docs/breaking-updates/4-to-5/).
+> This guide is based on v5 of Tinyauth. If you are coming from v4, refer to [Updating from v4 to v5 documentation](https://tinyauth.app/docs/breaking-updates/4-to-5/). All environment variables were renamed to the `TINYAUTH_<SECTION>_<KEY>` format, and the image moved to `ghcr.io/tinyauthapp/tinyauth`.
 
 ## Project source links
 
@@ -19,7 +19,7 @@
   - [NPM Docker Container](https://hub.docker.com/r/jc21/nginx-proxy-manager)
   - [NPM GitHub Project](https://github.com/NginxProxyManager/nginx-proxy-manager)
 - [Tinyauth Website](https://tinyauth.app/)
-  - [Tinyauth Docker Container v4](https://ghcr.io/steveiliop56/tinyauth:v4)
+  - [Tinyauth Docker Container v5](https://ghcr.io/tinyauthapp/tinyauth:v5)
   - [Tinyauth GitHub Project](https://github.com/tinyauthapp/tinyauth/)
 
 ## My environment variables overview
@@ -34,16 +34,23 @@
 
 ### Tinyauth Specific
 
+These are the variables in my `.env` file. The Docker Compose file maps them to Tinyauth's v5 `TINYAUTH_*` names.
+
 | Variable | Default Value | Description |
 | -- | -- | -- |
-| `USER` | unset | The username you will use to login (cleartext) |
-| `PASSWORD` | unset | The password for the users above. This will have to be the hash output from generating your username ([see below for how to generate the hash](#tinyauth-setup)). |
+| `AUTH_USERS` | unset | Comma-separated list of users in the format `username:hash` or `username:hash:totp`, e.g. `user1:hash1:totp1,user2:hash2`. The hash is the output from creating a user ([see below for how to generate the hash](#tinyauth-setup)). Wrap the value in single quotes in `.env` so the `$` characters in the hash are not treated as variables. |
 | `APP_URL` | unset | The public facing URL that will have the login screen. This should match the URL configured in NPM for the Tinyauth app itself (e.g. `https://auth.example.com`). |
 | `APP_TITLE` | unset | Title when you open the app. |
 | `LOGIN_MAX_RETRIES` | unset | The number of retries before account is locked. Numeric value. |
 | `LOGIN_TIMEOUT` | unset | How long before the login is considered stale. Numeric value in seconds. |
 | `SECURE_COOKIE` | unset | Use secure cookies or not. |
 | `SESSION_EXPIRY` | unset | How long, in seconds, before the session is expired and a login needs to happen again. Numeric value. |
+
+Example `.env` entry with two users:
+
+```bash
+AUTH_USERS='alice:$2a$10$abc...xyz:TOTPSECRET1,bob:$2a$10$def...uvw'
+```
 
 ## Network
 
@@ -91,16 +98,21 @@ Before starting Tinyauth, you need to create your username and password, and con
 
 ```bash
 # Create the user - this will also prompt and output your password
-docker run -i -t --rm ghcr.io/steveiliop56/tinyauth:v4 user create --interactive
+docker run -i -t --rm ghcr.io/tinyauthapp/tinyauth:v5 user create --interactive
 
 # For all the below commands, the format will be username:hash:totp
 
 # Add TOTP
-docker run -i -t --rm ghcr.io/steveiliop56/tinyauth:v4 totp generate --interactive
+docker run -i -t --rm ghcr.io/tinyauthapp/tinyauth:v5 totp generate --interactive
 
 # Verify user, password and TOTP
-docker run -i -t --rm ghcr.io/steveiliop56/tinyauth:v4 user verify --interactive
+docker run -i -t --rm ghcr.io/tinyauthapp/tinyauth:v5 user verify --interactive
 ```
+
+To add more users, run the same commands again for each user and append the result to `AUTH_USERS`, separated by a comma. Then recreate the container with `docker compose up -d tinyauth`.
+
+> [!NOTE]
+> If the user create command asks whether to format the output for Docker, answer **no** when the value goes in the `.env` file. That option doubles every `$` to `$$`, which is only needed when the hash is pasted directly into `docker-compose.yaml`.
 
 Once it is running, you need to setup an app within NPM to rely on Tinyauth for login.
 
@@ -124,25 +136,32 @@ location / {
 
   # Tinyauth auth request
   auth_request /tinyauth;
-  error_page 401 = @tinyauth_login;
+  auth_request_set $redirection_url $upstream_http_x_tinyauth_location;
+  error_page 401 403 =302 $redirection_url;
 }
 
 # Tinyauth auth request
 location /tinyauth {
+  # Mark the location as internal to prevent direct access
+  internal;
+
   # Pass request to Tinyauth
   proxy_pass http://tinyauth:3000/api/auth/nginx; # For my setup, NPM and Tinyauth are hosted on the same server in the same Docker Compose file, so I can call it directly.
 
-  # Pass the request headers
-  proxy_set_header x-forwarded-proto $scheme;
-  proxy_set_header x-forwarded-host $http_host;
-  proxy_set_header x-forwarded-uri $request_uri;
-}
+  # Don't forward the request body to the auth subrequest
+  proxy_pass_request_body off;
+  proxy_set_header content-length "";
 
-# Tinyauth login redirect
-location @tinyauth_login {
-  return 302 http://<auth.example.com>/login?redirect_uri=$scheme://$http_host$request_uri; # Replace with your app URL
+  # Pass the request headers
+  proxy_set_header x-original-url $scheme://$http_host$request_uri;
+  proxy_set_header x-original-method $request_method;
+  proxy_set_header x-forwarded-for $proxy_add_x_forwarded_for;
+  proxy_set_header x-real-ip $remote_addr;
 }
 ```
+
+> [!NOTE]
+> Tinyauth v5 sends the login redirect URL back in a header, so the separate `@tinyauth_login` location from v4 is no longer needed. Make sure **Block Common Exploits** is turned off on the Tinyauth proxy host itself.
 
 ## Disclaimer
 
