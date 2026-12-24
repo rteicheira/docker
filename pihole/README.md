@@ -1,7 +1,7 @@
 # PiHole README
 
-> [!CAUTION]
-> Archived
+> [!NOTE]
+> Archived. This project is actively maintained, but I no longer use it.
 
 ## What is Pi-hole?
 

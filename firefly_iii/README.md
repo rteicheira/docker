@@ -1,7 +1,11 @@
 # Firefly_iii README
 
-> [!CAUTION]
-> Archived
+> [!NOTE]
+> Archived. This project is actively maintained, but I no longer use it.
+
+## What is Firefly III?
+
+[Firefly III](https://github.com/firefly-iii/firefly-iii/) is a self-hosted personal finance manager. It tracks income, expenses, budgets and accounts, and includes a data importer for bringing in bank transactions.
 
 ## Project source links
 

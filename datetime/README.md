@@ -19,6 +19,9 @@ No environment variables are required. All configuration is handled in-app.
 
 ProxNET is my main Docker network with access to each container managed through [Nginx Proxy Manager (NPM)](https://github.com/rteicheira/docker/blob/main/nginx-proxy-manager/). This is why I have no ports defined in any of my compose files. Refer to the originals for each container's default port.
 
+> [!TIP]
+> Datetime.app is also included in my combined [Tools](../tools/) stack.
+
 ## Disclaimer
 
 > [!WARNING]

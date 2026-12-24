@@ -6,7 +6,7 @@
 
 ## What is...?
 
-- [Karakeep & Chrome](https://github.com/karakeep-app/karakeep) is the main web app and API. Chrome runs headless and used to render pages, take screenshots when saving links.
+- [Karakeep & Chrome](https://github.com/karakeep-app/karakeep) is the main web app and API. Chrome runs headless and is used to render pages and take screenshots when saving links.
 - [Meilisearch](https://github.com/meilisearch/meilisearch) provides the full-text search index used by Karakeep.
 
 ## Project source links

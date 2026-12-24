@@ -1,32 +1,39 @@
 # Tools README
 
-This is a collection of several tools into one stack.
+This is a collection of several small tools combined into one stack, so I can run them all from a single compose file. Each tool also has its own stand-alone compose file and README:
 
-- [My CovertX docker-compose.yaml](https://github.com/rteicheira/docker/blob/main/convertx/docker-compose.yaml)
-- [My Datetime.app docker-compose.yaml](https://github.com/rteicheira/docker/blob/main/datetime/docker-compose.yaml)
-- [My IT-Tools docker-compose.yaml](https://github.com/rteicheira/docker/blob/main/ittools/docker-compose.yaml)
-- [My OmniTools docker-compose.yaml](https://github.com/rteicheira/docker/blob/main/omnitools/docker-compose.yaml)
+- [ConvertX](../convertx/) - file format converter.
+- [Datetime.app](../datetime/) - time viewing and time zone conversion.
+- [IT-Tools](../ittools/) - handy tools for developers and sysadmins.
+- [OmniTools](../omnitools/) - everyday tools for images, video, PDFs and text.
 
 ## Project source links
 
+- [My Docker Compose](docker-compose.yaml)
+
 | Project | Website | Container | GitHub Project |
 | -- | -- | -- | -- |
-| ConvertX | [Website](https://crazymax.dev/diun/) | [Container](https://ghcr.io/c4illin/convertx) | [GitHub Project](https://github.com/C4illin/ConvertX) |
+| ConvertX | - | [Container](https://ghcr.io/c4illin/convertx) | [GitHub Project](https://github.com/C4illin/ConvertX) |
 | Datetime.app | [Website](https://datetime.app/) | [Container](https://ghcr.io/airyland/datetime.app) | [GitHub Project](https://github.com/airyland/datetime.app) |
 | IT-Tools | [Website](https://it-tools.tech/) | [Container](https://hub.docker.com/r/corentinth/it-tools) | [GitHub Project](https://github.com/CorentinTh/it-tools) |
 | OmniTools | [Website](https://omnitools.app/) | [Container](https://hub.docker.com/r/iib0011/omni-tools) | [GitHub Project](https://github.com/iib0011/omni-tools) |
 
 ## My environment variables overview
 
-### ConvertX
+A review of the environment variables I am using in my environment. This is not an exhaustive list of all the container environment variables. Visit the respective project pages for a full list. Only ConvertX uses environment variables in this stack.
 
-A review of the environment variables I am using in my environment. This is not an exhaustive list of all the container environment variables. For a full list of all environment variables, refer to the [ConvertX Project README](https://github.com/C4illin/ConvertX/blob/main/README.md).
+### Global
+
+| Variable | Default Value | Comments |
+| -- | -- | -- |
+| `LOCALPATH` | n/a | This is a defined value I use in my Docker environment to define where to store Docker Volumes. Not part of the project. |
+
+### ConvertX
 
 | Variable | Default Value | Comments |
 | -- | -- | -- |
 | `JWT_SECRET` | When unset it will use the value from `randomUUID()` | A long and secret string used to sign the JSON Web Token. |
 | `HTTP_ALLOWED` | `false` | This determines if you are able to login and convert files through HTTP. Set to `true` to use with HTTP. |
-| `LOCALPATH` | n/a | This is a defined value I use in my Docker environment to define where to store Docker Volumes. Not part of the project. |
 
 ## Network
 
@@ -36,4 +43,4 @@ A review of the environment variables I am using in my environment. This is not 
 
 > [!WARNING]
 > *No warranty or support provided. Use at your own risk.*
-> If you have issues, please visit the [NPM's GitHub](https://github.com/NginxProxyManager/nginx-proxy-manager/discussions) or [Tinyauth's GitHub](https://github.com/tinyauthapp/tinyauth/discussions).
+> If you have issues, please visit the developer's GitHub for the tool in question: [ConvertX](https://github.com/C4illin/ConvertX/issues), [Datetime.app](https://github.com/airyland/datetime.app/issues), [IT-Tools](https://github.com/CorentinTh/it-tools/issues) or [OmniTools](https://github.com/iib0011/omni-tools/issues).

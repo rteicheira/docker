@@ -12,6 +12,8 @@
 
 ## My environment variables overview
 
+No Slash specific environment variables are required. All configuration is handled in-app.
+
 ### Global
 
 | Variable | Default Value | Comments |

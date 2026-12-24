@@ -1,11 +1,16 @@
 #!/bin/bash
 
+#####################################################################################################################################################
+############### ARCHIVED ############################################################################################################################
+# This script has been archived and is no longer maintained. Please use the updated version of the script located at portainer/upgradeportainer.sh. #
+#####################################################################################################################################################
+
 ##########
 # Filename: upgradeportaineragent.sh
 # Location: $HOME/docker/portainer
 # Date updated: September 16, 2025
 #
-# Upgrades the Portainer agent. If you are running from an account not part of the Docker usegroup, you will need to add>
+# Upgrades the Portainer agent. If you are running from an account not part of the Docker usegroup, you will need to add sudo before the commands.
 ##########
 
 # Pull the latest Portainer Agent container.

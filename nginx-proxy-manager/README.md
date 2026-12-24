@@ -2,9 +2,6 @@
 
 ## What is Nginx Proxy Manager + Tinyauth?
 
-> [!TIP]
-> For my setup, NPM and Tinyauth are very integrated. To make my life easy, both containers are run from the same Docker Compose file.
-
 [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) is a self-hosted reverse proxy based on Nginx. It allows you to manage reverse proxy hosts and SSL/TLS certificates for self-hosted applications.
 
 [Tinyauth](https://github.com/tinyauthapp/tinyauth/) is a self-hosted OpenID Connect (OIDC) authentication and authorization server.

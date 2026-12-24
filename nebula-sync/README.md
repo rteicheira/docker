@@ -6,7 +6,7 @@
 
 ## Project source links
 
-- [Docker Container](https://hub.docker.com/r/lovelaze/nebula-sync)
+- [Docker Container](https://ghcr.io/lovelaze/nebula-sync)
 - [GitHub Project](https://github.com/lovelaze/nebula-sync)
 - [My Docker Compose](docker-compose.yaml)
 

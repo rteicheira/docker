@@ -1,6 +1,6 @@
 # Download Management README
 
-This is a collection of several, privacy focused, download tools. It is currently limited to just two, but I will be working to expand. Everything is designed to go through a VPN (I use Proton as there is a free tier) for privacy or to get around any government installed blocks. I have a complete write up on my website [RussTeicheira.net](https://russteicheira.net/privacy-first-downloading/).
+This is a collection of several, privacy focused, download tools. It currently includes Transmission and HomeTube, with Gluetun providing the VPN connection and Gluetun WebUI to monitor it. Everything is designed to go through a VPN (I use Proton as there is a free tier) for privacy or to get around any government installed blocks. I have a complete write up on my website [RussTeicheira.net](https://russteicheira.net/privacy-first-downloading/).
 
 ## What is...?
 
@@ -11,7 +11,7 @@ This is a collection of several, privacy focused, download tools. It is currentl
 - [Autoheal](https://github.com/willfarrell/docker-autoheal) helps monitor and restart unhealthy docker containers. This has been moved to its own stack. See my [Autoheal README](../autoheal/) for details. The containers in this stack are labelled so Autoheal monitors them.
 
 > [!WARNING]
-> I do not endorse the use of BitTorrent or HomeTube to download or pirate software, videos, etc. that you do not own. This project was created for the soul purpose of learning how to route network connections through another defined container. In the future I plan on splitting out the Gluetun containers to their own compose file to further my self education.
+> I do not endorse the use of BitTorrent or HomeTube to download or pirate software, videos, etc. that you do not own. This project was created for the sole purpose of learning how to route network connections through another defined container. In the future I plan on splitting out the Gluetun containers to their own compose file to further my self education.
 
 ## Project source links
 
@@ -39,6 +39,7 @@ A review of the environment variables I am using in my environment. This is not 
 | `LOCALPATH` | n/a | This is a defined value I use in my Docker environment to define where to store Docker Volumes. Not part of the project. |
 
 ### HomeTube
+
 | Variable | Default Value | Comments |
 | -- | -- | -- |
 | `YOUTUBE_COOKIES_FILE_PATH` | `/data/config/youtube_cookies.txt` | Authentication for private videos. |
@@ -77,11 +78,12 @@ This is one of the few services I have that has exposed ports, as all traffic go
 | 9091:9091 | Web UI for Transmission. |
 | 8880:8000 | Control server (API) access to Gluetun. |
 
-###
+### Compose file diagram
+
 ![Compose file diagram](assets/diagram.png "Compose file diagram")
 
 ## Disclaimer
 
 > [!WARNING]
 > *No warranty or support provided. Use at your own risk.*
-> If you have issues, please visit the [NPM's GitHub](https://github.com/NginxProxyManager/nginx-proxy-manager/discussions) or [Tinyauth's GitHub](https://github.com/tinyauthapp/tinyauth/discussions).
+> If you have issues, please visit the developer's GitHub for the project in question: [Transmission](https://github.com/transmission/transmission/issues), [HomeTube](https://github.com/EgalitarianMonkey/hometube/issues), [Gluetun](https://github.com/qdm12/gluetun/issues) or [Gluetun WebUI](https://github.com/Thiago12097/gluetun-webui/issues).

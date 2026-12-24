@@ -37,7 +37,7 @@ A review of the environment variables I am using in my environment. This is not 
 | `DIUN_NOTIF_DISCORD_TIMEOUT` | `10s` | How long to wait on the Discord notification request before timing out. |
 
 > [!NOTE]
-> My compose file also sets a custom `DIUN_NOTIF_DISCORD_TEMPLATEBODY` so the Discord message includes the hostname that triggered the check.
+> My compose file also sets a custom `DIUN_NOTIF_DISCORD_TEMPLATEBODY` so the Discord message includes the hostname that triggered the check. The hostname comes from `DIUN_HOSTNAME`, a value I define in my `.env` file (not part of the project), which is useful when running Diun on more than one Docker host.
 
 ## Network
 

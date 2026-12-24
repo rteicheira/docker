@@ -1,7 +1,7 @@
 # Watchtower README
 
-> [!CAUTION]
-> Archived
+> [!DANGER]
+> Archived. This project is no longer maintained by the author.
 
 ## What is Watchtower?
 
@@ -18,7 +18,7 @@ Watchtower will pull down your new image, gracefully shut down your existing con
 
 ## Information
 
-This is here for archival purposes only. I haven't used this Docker Compose file in a few years. I played with PiHole in a Docker container for a bit, but migrated back to hosting it on physical hardware.
+This is here for archival purposes only. As of January 2026, Watchtower is no longer maintained by its authors, so I stopped using it. I have switched to [Diun](../diun/), which notifies me when an image update is available instead of updating containers automatically.
 
 ## Disclaimer
 

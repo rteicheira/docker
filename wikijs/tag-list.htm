@@ -7,7 +7,7 @@ Edit the list of tags at the top of the script.
 -->
 
 <script type="application/javascript">
-let tags = ["mytag"]; // EDIT THIS
+let tags = ["archived"]; // EDIT THIS
  
 ///////////////////////////////////////////
  
@@ -15,7 +15,7 @@ window.addEventListener("load", async () => {
     let response = await fetch("/graphql", {
         method: "POST",
         body: JSON.stringify({
-        query: `query ($tags: [String!]) { pages { list(limit:10, orderBy: CREATED, orderByDirection:DESC, tags: $tags) { id \npath \ntitle \ndescription \nisPublished } } }`,
+        query: `query ($tags: [String!]) { pages { list(limit:50, orderBy: TITLE, orderByDirection:ASC, tags: $tags) { id \npath \ntitle \ndescription \nisPublished } } }`,
         variables: {
             tags: tags,
         }
@@ -27,12 +27,16 @@ window.addEventListener("load", async () => {
  
     let data = await response.json();
     let pages = data["data"]["pages"]["list"];
-    let container = document.querySelector("#pages");
+    let container = document.querySelector("#byDockerTag");
     let pageElements = pages.filter(page => page.isPublished)
         .map(({path: path, title: title, description: description, id: _}) => {
             let pageEl = document.createElement("li");
             pageEl.classList.add("page");
-            pageEl.innerHTML = `<p><a href="${path}">${title}</a></p><p>${description}</p>`;
+            
+            // COMBINE ORIGIN AND PATH FOR THE FULL URL
+            let fullPath = `${window.location.origin}/${path}`.replace(/([^:]\/)\/+/g, "$1"); 
+            
+            pageEl.innerHTML = `<p><a href="${fullPath}">${title}</a></p><p>${description}</p>`;
             return pageEl;
         });
     if (pageElements.length == 0) {
