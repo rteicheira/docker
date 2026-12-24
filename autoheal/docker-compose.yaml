@@ -1,6 +1,6 @@
 # Autoheal: https://github.com/willfarrell/docker-autoheal/blob/main/README.md
-#   Container: https://hub.docker.com/r/willfarrell/autoheal/
-#   GitHub Project: https://github.com/willfarrell/docker-autoheal
+# Container: https://hub.docker.com/r/willfarrell/autoheal/
+# GitHub Project: https://github.com/willfarrell/docker-autoheal
 
 services:
   autoheal:

@@ -7,7 +7,7 @@
 ## What is...?
 
 - [WG-Easy](https://github.com/wg-easy/wg-easy) is the WireGuard server and web UI.
-- [Autoheal](https://github.com/willfarrell/docker-autoheal) monitors the container's healthcheck (a repeated ping to `1.1.1.1`) and restarts it if it becomes unhealthy.
+- [Autoheal](https://github.com/willfarrell/docker-autoheal) monitors the container's healthcheck (a repeated ping to `1.1.1.1`) and restarts it if it becomes unhealthy. This runs in its own stack. See my [Autoheal README](../autoheal/) for details. The WG-Easy container is labelled so Autoheal monitors it.
 
 ## Project source links
 
@@ -16,7 +16,6 @@
 | Project | Website | Container | GitHub Project |
 | -- | -- | -- | -- |
 | WG-Easy | - | [Container](https://ghcr.io/wg-easy/wg-easy) | [GitHub Project](https://github.com/wg-easy/wg-easy) |
-| Autoheal | [README](https://github.com/willfarrell/docker-autoheal/blob/main/README.md) | [Container](https://hub.docker.com/r/willfarrell/autoheal/) | [GitHub Project](https://github.com/willfarrell/docker-autoheal) |
 
 ## My environment variables overview
 
@@ -44,11 +43,8 @@ A review of the environment variables I am using in my environment. This is not 
 | `UI_TRAFFIC_STATS` | `false` | Enables traffic statistics in the web UI. |
 | `UI_CHART_TYPE` | unset | The chart style used for traffic stats in the UI. |
 
-### Autoheal
-
-| Variable | Default Value | Comments |
-| -- | -- | -- |
-| `AUTOHEAL_CONTAINER_LABEL` | `autoheal` | Used to tell autoheal which containers to monitor. |
+> [!NOTE]
+> Autoheal settings are documented in my [Autoheal README](../autoheal/).
 
 ## Network
 

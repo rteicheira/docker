@@ -1,6 +1,6 @@
 # Download Management README
 
-This is a collect of several, privacy focused, download tools. It is currently limited to just two, but I will be working to expand. Everything is designed to go through a VPN (I use Proton as there is a free tier) for privacy or to get around any government installed blocks.
+This is a collection of several, privacy focused, download tools. It is currently limited to just two, but I will be working to expand. Everything is designed to go through a VPN (I use Proton as there is a free tier) for privacy or to get around any government installed blocks. I have a complete write up on my website [RussTeicheira.net](https://russteicheira.net/privacy-first-downloading/).
 
 ## What is...?
 
@@ -8,7 +8,7 @@ This is a collect of several, privacy focused, download tools. It is currently l
 - [HomeTube](https://github.com/EgalitarianMonkey/hometube) is a simple web UI for downloading single videos and playlists from the internet with the highest quality available and moving them to specific local locations automatically managed and integrated by media server such as Plex or Jellyfin.
 - [Gluetun](https://github.com/qdm12/gluetun) is a lightweight Swiss-army-knife-like VPN client to multiple VPN service providers
 - [Gluetun WebUI](https://github.com/Thiago12097/gluetun-webui) is a lightweight web interface that helps you monitor and control your Gluetun VPN client running inside Docker.
-- [Autoheal](https://github.com/willfarrell/docker-autoheal) helps monitor and restart unhealthy docker containers.
+- [Autoheal](https://github.com/willfarrell/docker-autoheal) helps monitor and restart unhealthy docker containers. This has been moved to its own stack. See my [Autoheal README](../autoheal/) for details. The containers in this stack are labelled so Autoheal monitors them.
 
 > [!WARNING]
 > I do not endorse the use of BitTorrent or HomeTube to download or pirate software, videos, etc. that you do not own. This project was created for the soul purpose of learning how to route network connections through another defined container. In the future I plan on splitting out the Gluetun containers to their own compose file to further my self education.
@@ -23,7 +23,6 @@ This is a collect of several, privacy focused, download tools. It is currently l
 | HomeTube | - | [Container](https://ghcr.io/egalitarianmonkey/hometube) | [GitHub Project](https://github.com/EgalitarianMonkey/hometube) |
 | Gluetun | [Wiki](https://github.com/qdm12/gluetun-wiki) | [Container](https://hub.docker.com/r/qmcgaw/gluetun) | [GitHub Project](https://github.com/qdm12/gluetun) |
 | Gluetun WebUI | - | [Container](https://hub.docker.com/r/scuzza/gluetun-webui) | [GitHub Project](https://github.com/Thiago12097/gluetun-webui) |
-| Autoheal | [README](https://github.com/willfarrell/docker-autoheal/blob/main/README.md) | [Container](https://hub.docker.com/r/willfarrell/autoheal/) | [GitHub Project](https://github.com/willfarrell/docker-autoheal) |
 
 ## My environment variables overview
 
@@ -64,11 +63,8 @@ A review of the environment variables I am using in my environment. This is not 
 | `DOT` | `on` | Runs the internal Unbound server with DoT (DNS over TLS) encryption. Change to `off` to disable. |
 | `GLUETUN_API_KEY` | unset | Used for API calls by services like [Homepage](https://github.com/rteicheira/docker/tree/main/homepage) and Gluetun WebUI. Set in `gluetun/config/config.toml`. See the [Gluetun wiki / Control server](https://github.com/qdm12/gluetun-wiki/blob/main/setup/advanced/control-server.md) for more information. |
 
-### Autoheal
-
-| Variable | Default Value | Comments |
-| -- | -- | -- |
-| `AUTOHEAL_CONTAINER_LABEL` | `autoheal` | Used to tell autoheal which containers to monitor. |
+> [!NOTE]
+> Autoheal settings are documented in my [Autoheal README](../autoheal/).
 
 ## Network
 
