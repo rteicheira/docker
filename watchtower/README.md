@@ -1,6 +1,6 @@
 # Watchtower README
 
-> [!DANGER]
+> [!CAUTION]
 > Archived. This project is no longer maintained by the author.
 
 ## What is Watchtower?
