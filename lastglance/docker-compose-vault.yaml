@@ -1,0 +1,56 @@
+# Website: https://www.lastglance.app/
+# Container: https://ghcr.io/krelltunez/lastglance
+# GitHub: https://github.com/krelltunez/lastGLANCE
+# Vault GitHub: https://github.com/glance-apps/glance-vault
+#
+# docker-compose.yaml file url: https://github.com/rteicheira/docker/blob/main/lastglance/docker-compose-vault.yaml
+# This docker-compose.yaml file is provided as-is and may require modifications to suit your environment.
+# No warranty or support provided. Use at your own risk.
+
+services:
+  app:
+    image: ghcr.io/krelltunez/lastglance:latest
+    container_name: lastglance    
+    restart: unless-stopped
+    #ports:
+      #- "3000:80"
+
+  glancevault:
+    image: ghcr.io/glance-apps/glance-vault:latest
+    restart: unless-stopped
+   # ports:
+   #   - "127.0.0.1:8080:8080"
+    environment:
+      # Required: the single device auth token. Set it in .env.
+      GLANCEVAULT_DEVICE_TOKEN: ${GLANCEVAULT_DEVICE_TOKEN}
+      # Optional: comma-separated browser origins allowed for CORS. Empty by
+      # default, which permits no cross-origin requests.
+      GLANCEVAULT_ALLOWED_ORIGINS: ${GLANCEVAULT_ALLOWED_ORIGINS}
+      GLANCEVAULT_PORT: "8080"
+      GLANCEVAULT_STORAGE_PATH: /data/glancevault.db
+    volumes:
+      # Named volume holding the SQLite database file, so it survives restarts.
+      # To run as a non-default user (e.g. Unraid's nobody:users, 99:100),
+      # replace this with a bind mount you own on the host and add a
+      # `user: "99:100"` line above — see "Running as a specific user" in the
+      # README.
+      - ${LOCALPATH}/glancevault-data:/data
+    healthcheck:
+      # Hit the public /healthz endpoint using the node runtime in the image.
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 30s
+      timeout: 3s
+      start_period: 5s
+      retries: 3
+
+networks:
+  default:
+    external: true
+    name: proxnet
+
+volumes:
+  glancevault-data:
