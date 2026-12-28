@@ -19,8 +19,10 @@ services:
     image: ghcr.io/glance-apps/glance-vault:latest
     container_name: glancevault
     restart: unless-stopped
-    ports:
-      - "127.0.0.1:8080:8080"
+    #ports:
+    #  - "127.0.0.1:8080:8080"
+    extra_hosts:
+      - ${EXTRA_HOSTS}
     environment:
       # Required: the single device auth token. Set it in .env.
       GLANCEVAULT_DEVICE_TOKEN: ${GLANCEVAULT_DEVICE_TOKEN}
