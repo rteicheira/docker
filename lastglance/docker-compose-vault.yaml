@@ -17,6 +17,7 @@ services:
 
   glancevault:
     image: ghcr.io/glance-apps/glance-vault:latest
+    container_name: glancevault
     restart: unless-stopped
    # ports:
    #   - "127.0.0.1:8080:8080"
