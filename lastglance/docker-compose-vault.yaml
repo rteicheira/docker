@@ -14,6 +14,9 @@ services:
     restart: unless-stopped
     #ports:
       #- "3000:80"
+    networks:
+      - default
+      - glances
 
   glancevault:
     image: ghcr.io/glance-apps/glance-vault:latest
@@ -21,8 +24,6 @@ services:
     restart: unless-stopped
     #ports:
     #  - "127.0.0.1:8080:8080"
-    extra_hosts:
-      - ${EXTRA_HOSTS}
     environment:
       # Required: the single device auth token. Set it in .env.
       GLANCEVAULT_DEVICE_TOKEN: ${GLANCEVAULT_DEVICE_TOKEN}
@@ -49,11 +50,16 @@ services:
       timeout: 3s
       start_period: 5s
       retries: 3
+    networks:
+      - glances
+
+volumes:
+  glancevault-data:
 
 networks:
   default:
     external: true
     name: proxnet
-
-volumes:
-  glancevault-data:
+  glances:
+    external: true
+    name: glances
