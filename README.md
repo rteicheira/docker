@@ -18,7 +18,7 @@ Just a collection of Docker Compose files and their associated README files I ha
 | [Homepage](homepage/) | Customizable personal dashboard and start page with widget integrations. |
 | [IT - Tools](ittools/) | Collection of handy IT utility tools for developers and sysadmins. |
 | [Karakeep](karakeep/) | Self-hosted bookmark and read-it-later manager. |
-| [lastGLANCE](lastglance/) | Self-hosted "last done" tracker for logging when you last did recurring tasks. |
+| [lastGLANCE](lastglance/) | Self-hosted "last done" tracker for logging when you last did recurring tasks. Optional GLANCEvault sync server included. |
 | [Mailpit](mailpit/) | Email and SMTP testing tool that catches outgoing mail from other apps and shows it in a web inbox. |
 | [nebula-sync](nebula-sync/) | Syncs Pi-hole configurations across multiple instances for consistent configuration, redundancy and ad blocking. |
 | [Nginx Proxy Manager (NPM) + Tinyauth](nginx-proxy-manager/) | Reverse proxy with SSL/TLS certificate management (NPM), paired with Tinyauth for authentication. |
