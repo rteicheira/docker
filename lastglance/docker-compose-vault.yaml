@@ -16,8 +16,9 @@ services:
       #- "3000:80"
     networks:
       - default
-      - glances
 
+  # lastGLANCE runs in the browser, so it's the browser (not the app container) that talks to
+  # the vault. The vault therefore needs to be on ProxNET with its own NPM proxy host over HTTPS.
   glancevault:
     image: ghcr.io/glance-apps/glance-vault:latest
     container_name: glancevault
@@ -27,9 +28,12 @@ services:
     environment:
       # Required: the single device auth token. Set it in .env.
       GLANCEVAULT_DEVICE_TOKEN: ${GLANCEVAULT_DEVICE_TOKEN}
-      # Optional: comma-separated browser origins allowed for CORS. Empty by
+      # Required for the browser app: comma-separated origins allowed for CORS, e.g.
+      # https://lastglance.example.com (scheme + host, no trailing slash). Empty by
       # default, which permits no cross-origin requests.
       GLANCEVAULT_ALLOWED_ORIGINS: ${GLANCEVAULT_ALLOWED_ORIGINS}
+      # NPM is one proxy hop in front of the vault, so trust one X-Forwarded-For hop.
+      GLANCEVAULT_TRUST_PROXY: "1"
       GLANCEVAULT_PORT: "8080"
       GLANCEVAULT_STORAGE_PATH: /data/glancevault.db
     volumes:
@@ -51,15 +55,9 @@ services:
       start_period: 5s
       retries: 3
     networks:
-      - glances
-
-volumes:
-  glancevault-data:
+      - default
 
 networks:
   default:
     external: true
     name: proxnet
-  glances:
-    external: true
-    name: glances
