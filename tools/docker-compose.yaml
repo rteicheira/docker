@@ -2,17 +2,18 @@
 # Datetime.app: Website: https://datetime.app/ || Container: https://ghcr.io/airyland/datetime.app || GitHub: https://github.com/airyland/datetime.app
 # IT-Tools: Website: https://it-tools.tech/ || Container: https://hub.docker.com/r/corentinth/it-tools || GitHub: https://github.com/CorentinTh/it-tools
 # OmniTools: Website: https://omnitools.app/ || Container: https://hub.docker.com/r/iib0011/omni-tools || GitHub: https://github.com/iib0011/omni-tools
+# Slash: Website: n/a || Container: https://hub.docker.com/r/yourselfhosted/slash || GitHub: https://github.com/yourselfhosted/slash
 
 services:
   convertx: 
     image: ghcr.io/c4illin/convertx
     container_name: convertx
     restart: unless-stopped
+    volumes:
+      - ${LOCALPATH}/convertx/:/app/data
     environment:
       JWT_SECRET: ${JWT_SECRET}
       HTTP_ALLOWED: ${HTTP_ALLOWED}
-    volumes:
-      - ${LOCALPATH}/convertx/:/app/data
 
   datetime.app:
     container_name: datetime
@@ -28,6 +29,15 @@ services:
     image: iib0011/omni-tools:latest
     container_name: omni-tools
     restart: unless-stopped
+
+  slash:
+    image: yourselfhosted/slash:latest
+    container_name: slash
+    restart: unless-stopped
+    volumes:
+      - ${LOCALPATH}/slash/:/var/opt/slash
+    environment:
+      TZ: ${TZ}
 
 networks:
   default:

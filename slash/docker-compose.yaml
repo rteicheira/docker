@@ -12,7 +12,7 @@ services:
     volumes:
       - ${LOCALPATH}/slash/:/var/opt/slash
     environment:
-      - TZ=${TZ}
+      TZ: ${TZ}
     networks:
       - proxnet
 

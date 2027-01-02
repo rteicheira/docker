@@ -27,7 +27,7 @@ Just a collection of Docker Compose files and their associated README files I ha
 | [Portainer](portainer/) | Web-based Docker management UI for monitoring and managing containers. |
 | [RustDesk](rustdesk/) | Self-hosted remote desktop solution, an open-source alternative to TeamViewer. |
 | [Slash](slash/) | Self-hosted bookmark and shortlink manager. |
-| [Tools](tools/) | Combined stack running ConvertX, Datetime.app, IT-Tools, and OmniTools together. |
+| [Tools](tools/) | Combined stack running ConvertX, Datetime.app, IT-Tools, OmniTools, and Slash together. |
 | [Uptime Kuma](uptime-kuma/) | Self-hosted uptime and service monitoring tool with status page support. |
 | [Vaultwarden](vaultwarden/) | Lightweight self-hosted Bitwarden-compatible password manager. |
 | [WireGuard Easy (wg-easy)](wg-easy/) | WireGuard VPN server with an easy-to-use web UI for managing peers. |

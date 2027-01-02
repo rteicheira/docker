@@ -9,11 +9,11 @@ services:
     restart: unless-stopped
     #ports:
     #  - "3000:3000"
+    volumes:
+      - ${LOCALPATH}/convertx/:/app/data
     environment:
       JWT_SECRET: ${JWT_SECRET}
       HTTP_ALLOWED: ${HTTP_ALLOWED}
-    volumes:
-      - ${LOCALPATH}/convertx/:/app/data
 
 networks:
   default:
